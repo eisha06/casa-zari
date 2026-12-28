@@ -86,11 +86,12 @@ and does not claim ownership of these photographs.
 Individual sources and usage permissions are being
 reviewed.
 
-## AI Assistance
+## License
 
-ChatGPT was used for brainstorming, coding examples,
-technical explanations, debugging and drafting content
-during the development of this project.
+The original project code is provided under the MIT
+License. Third-party photographs and other external
+materials are excluded and remain subject to their
+respective rights and usage permissions.
 
 ## Author
 
