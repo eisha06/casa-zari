@@ -15,3 +15,17 @@ buttons.forEach(function (button) {
         });
     });
 });
+const galleryItems = document.querySelectorAll(".lookbook-item");
+const photoDialog = document.querySelector("#photo-dialog");
+const largePhoto = document.querySelector("#large-photo");
+
+galleryItems.forEach(function (item) {
+    item.addEventListener("click", function () {
+        const thumbnail = item.querySelector("img");
+
+        largePhoto.src = thumbnail.src;
+        largePhoto.alt = thumbnail.alt;
+
+        photoDialog.showModal();
+    });
+});

@@ -118,3 +118,78 @@ justify-content: center;
     background-color: #722F37;
     color: #F7F1E7;
 }
+.lookbook-item {
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.lookbook-item img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.lookbook-item:hover img {
+    transform: scale(1.05);
+}
+#photo-dialog {
+    background-color: #F7F1E7;
+    border: 1px solid #B49A62;
+    padding: 15px;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+#photo-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+#large-photo {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: auto;
+}
+
+#photo-dialog button {
+    background-color: #722F37;
+    color: #F7F1E7;
+    border: none;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+.heritage-content {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+.heritage-content section {
+    margin: 40px 0;
+}
+
+.heritage-content p {
+    line-height: 1.8;
+}
+
+.heritage-content details {
+    border-bottom: 1px solid #B49A62;
+    padding: 20px;
+    text-align: left;
+}
+
+.heritage-content summary {
+    cursor: pointer;
+    font-size: 22px;
+}
+.heritage-photo {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    margin-top: 25px;
+}
