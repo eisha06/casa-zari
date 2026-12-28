@@ -13,3 +13,62 @@ h1 {
 p {
     font-size: 20px;
 }
+header {
+    padding: 30px 20px;
+    border-bottom: 1px solid #B49A62;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+}
+
+nav a {
+    color: #30201D;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #B49A62;
+}
+.image img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+}
+
+.image h2 {
+    font-size: 40px;
+    font-weight: normal;
+}
+header h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 10px 0;
+}
+
+header p {
+    font-size: 15px;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+nav {
+    gap: 25px;
+    padding: 15px;
+}
+.shop-button {
+    display: inline-block;
+    background-color: #722F37;
+    color: #F7F1E7;
+    padding: 15px 30px;
+    text-decoration: none;
+    margin: 20px 0;
+}
+
+.shop-button:hover {
+    background-color: #30201D;
+}
