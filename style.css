@@ -422,3 +422,273 @@ nav a[aria-current="page"] {
         transition: none;
     }
 }
+.product-card img {
+    transition: transform 0.4s ease;
+}
+
+.product-card img:hover {
+    transform: scale(1.05);
+}
+/* Clickable shop products */
+
+.product-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.product-link:focus-visible {
+    outline: 2px solid #722F37;
+    outline-offset: 5px;
+}
+
+
+/* Individual product page */
+
+.product-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 30px;
+}
+
+.product-detail:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+
+/* Product photograph */
+
+.product-image {
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.product-image img:hover {
+    transform: scale(1.05);
+}
+
+
+/* Product information */
+
+.product-info {
+    text-align: left;
+    color: #30201D;
+}
+
+.product-collection {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: #722F37;
+}
+
+.product-info h2 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    font-weight: normal;
+    color: #722F37;
+    margin: 15px 0;
+}
+
+.product-price {
+    font-size: 26px;
+    color: #30201D;
+}
+
+.product-info hr {
+    border: none;
+    border-top: 1px solid #B49A62;
+    margin: 25px 0;
+}
+
+.product-description {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.product-info h3 {
+    color: #722F37;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+
+/* Colour swatch */
+
+.product-colour {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.colour-swatch {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 1px solid #B49A62;
+}
+
+
+/* Enquiry button */
+
+.product-enquiry {
+    display: block;
+    background-color: #722F37;
+    color: #F7F1E7;
+    padding: 18px;
+    text-align: center;
+    text-decoration: none;
+    margin: 30px 0;
+    transition: background-color 0.3s ease;
+}
+
+.product-enquiry:hover {
+    background-color: #30201D;
+}
+
+
+/* Expandable information */
+
+.product-info details {
+    border-top: 1px solid #B49A62;
+    padding: 20px 0;
+}
+
+.product-info summary {
+    cursor: pointer;
+    color: #722F37;
+    font-size: 18px;
+}
+
+.product-info details p {
+    line-height: 1.7;
+    font-size: 16px;
+    color: #30201D;
+}
+
+.back-to-shop {
+    display: inline-block;
+    color: #722F37;
+    text-decoration: none;
+    border-bottom: 1px solid #B49A62;
+    margin-top: 25px;
+    padding-bottom: 5px;
+}
+
+
+/* Responsive product layout */
+
+@media (max-width: 700px) {
+
+    .product-page {
+        padding: 25px 15px;
+    }
+
+    .product-detail:not([hidden]) {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-info h2 {
+        font-size: 32px;
+    }
+
+    .product-description {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .product-image img {
+        transition: none;
+    }
+
+}
+/* Casa Zari shop layout */
+
+.product-grid.shop-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1120px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.shop-grid > .product-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    max-width: 340px;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.shop-grid > .product-card[hidden] {
+    display: none;
+}
+
+
+/* Restore the original luxury brand colours */
+
+.shop-grid .product-card a,
+.shop-grid .product-card a:visited {
+    display: block;
+    text-decoration: none;
+    color: #722F37;
+}
+
+.shop-grid .product-card h3,
+.shop-grid .product-card p {
+    color: #722F37;
+}
+
+
+/* Uniform product photographs */
+
+.shop-grid .product-card img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.shop-grid .product-card img:hover {
+    transform: scale(1.05);
+}
+
+
+/* Mobile shop layout */
+
+@media (max-width: 600px) {
+
+    .product-grid.shop-grid {
+        gap: 16px;
+        padding: 0 10px;
+    }
+
+    .shop-grid > .product-card {
+        flex-basis: calc((100% - 16px) / 2);
+    }
+
+}

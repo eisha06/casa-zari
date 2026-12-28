@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> The Collection | Casa Zari </title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <header>
+    <h1>CASA ZARI</h1>
+    <p>Woven in India. Styled in Italy.</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html" aria-current="page">Shop</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="heritage.html">Our Heritage</a>
+        <a href="muse.html">Muse Club</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+<main class="product-page">
+
+    <section class="product-detail" id="product-detail" hidden>
+
+        <div class="product-image">
+            <img id="detail-image" src="images/saree.png" alt="">
+        </div>
+
+        <div class="product-info">
+
+            <p class="product-collection" id="detail-collection"></p>
+
+            <h2 id="detail-name"></h2>
+
+            <p class="product-price" id="detail-price"></p>
+
+            <hr>
+
+            <p class="product-description" id="detail-description"></p>
+
+            <h3>Colour</h3>
+
+            <div class="product-colour">
+                <span id="detail-swatch" class="colour-swatch"
+                      aria-hidden="true"></span>
+
+                <span id="detail-colour"></span>
+            </div>
+
+            <a href="contact.html"
+               id="product-enquiry"
+               class="product-enquiry">
+                Enquire About This Piece
+            </a>
+
+            <details>
+                <summary>Fabric &amp; Craftsmanship</summary>
+                <p id="detail-fabric"></p>
+            </details>
+
+            <details>
+                <summary>Styling Notes</summary>
+                <p id="detail-styling"></p>
+            </details>
+
+            <a href="shop.html" class="back-to-shop">
+                ← Back to Collection
+            </a>
+
+        </div>
+
+    </section>
+
+    <section id="product-unavailable" hidden>
+        <h2>Piece not found</h2>
+        <p>Please return to our collection.</p>
+        <a href="shop.html" class="shop-button">Explore the Collection</a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+
+    <h2>CASA ZARI</h2>
+
+    <p>Woven in India. Styled in Italy.</p>
+
+    <div class="footer-links">
+        <a href="heritage.html">Our Heritage</a>
+        <a href="muse.html">Muse Club</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <small>© 2026 Casa Zari · A fictional Web Communication project.</small>
+
+</footer>
+<script src="script.js"></script>
+<script src="product.js"></script>
+
+</body>
+</html>
