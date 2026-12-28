@@ -193,3 +193,27 @@ justify-content: center;
     object-fit: cover;
     margin-top: 25px;
 }
+.review-card {
+    background-color: #DED2C0;
+    padding: 35px 20px;
+}
+
+.review-card blockquote {
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+.review-card button {
+    background-color: #722F37;
+    color: #F7F1E7;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+.muse-photo {
+    width: 100%;
+    height: auto;
+    margin-top: 25px;
+}

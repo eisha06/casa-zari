@@ -29,3 +29,28 @@ galleryItems.forEach(function (item) {
         photoDialog.showModal();
     });
 });
+const reviews = [
+    "A beautiful balance between tradition and modern elegance.",
+    "Indian craftsmanship with a refreshingly contemporary identity.",
+    "Timeless pieces that feel both luxurious and personal."
+];
+
+let reviewIndex = 0;
+
+const reviewText = document.querySelector("#review-text");
+const nextReview = document.querySelector("#next-review");
+const prevReview = document.querySelector("#prev-review");
+
+if (reviewText && nextReview && prevReview) {
+
+    nextReview.addEventListener("click", function () {
+        reviewIndex = (reviewIndex + 1) % reviews.length;
+        reviewText.textContent = reviews[reviewIndex];
+    });
+
+    prevReview.addEventListener("click", function () {
+        reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length;
+        reviewText.textContent = reviews[reviewIndex];
+    });
+
+}
