@@ -1,0 +1,28 @@
+/*-- scss:defaults --*/
+
+$body-bg: #F7F1E7;
+$body-color: #30201D;
+$link-color: #722F37;
+
+$presentation-heading-color: #722F37;
+$presentation-heading-font: Georgia, serif;
+$presentation-heading-font-weight: 400;
+$font-family-sans-serif: Arial, sans-serif;
+$presentation-font-size-root: 32px;
+
+/*-- scss:rules --*/
+
+#title-slide .title {
+    letter-spacing: 8px;
+}
+
+#title-slide .subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #722F37;
+}
+
+.reveal .slide h2 {
+    border-bottom: 1px solid #B49A62;
+    padding-bottom: 15px;
+}

@@ -1,0 +1,245 @@
+---
+title: "CASA ZARI"
+subtitle: "Woven in India. Styled in Italy."
+author: "Isha Pawar"
+format:
+  revealjs:
+    theme: casa-zari.scss
+    embed-resources: true
+    slide-number: true
+    transition: fade
+---
+
+## The Concept
+
+:::: {.columns}
+
+::: {.column width="45%"}
+- Indian textile heritage
+- Contemporary Italian elegance
+- A fictional luxury fashion boutique
+:::
+
+::: {.column width="55%"}
+![Casa Zari homepage](screenshots/homepage.png){width=100%}
+:::
+
+::::
+::: {.notes}
+Casa Zari is a fictional luxury fashion boutique that brings together the richness of Indian textile traditions and the understated elegance associated with Italian fashion. The concept explores how traditional fabrics, embroidery and clothing can be presented to a contemporary international audience.
+
+The website combines fashion with cultural storytelling. Rather than focusing exclusively on selling clothing, it introduces visitors to the craftsmanship and traditions that inspire the collections.
+
+The name Casa Zari reflects this combination. Casa introduces an Italian identity, while zari refers to decorative metallic threadwork associated with Indian textiles. Together, they express the cultural connection at the centre of the project.
+:::
+
+## Target Audience
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- Fashion-conscious young adults.
+- European consumers interested in Indian textiles.
+- Indian diaspora communities.
+- Fashion creators and cultural enthusiasts.
+
+:::
+
+::: {.column width="50%"}
+
+![Casa Zari fashion inspiration](screenshots/brand-photo2.jpeg){width=80%}
+
+:::
+
+::::
+::: {.notes}
+Casa Zari is designed for an audience interested in fashion, cultural heritage and distinctive personal style. Its intended customers include young adults who appreciate contemporary design, European consumers curious about Indian clothing and members of the Indian diaspora who wish to maintain a connection with their cultural identity.
+
+The website communicates with this audience through English-language content, euro-denominated prices, editorial photography and an accessible browsing experience.
+
+Its communication objective is to make Indian textiles approachable while preserving their cultural significance. The Muse Club also introduces the possibility of creating a community around the brand through fashion creators and digital storytelling. These audience segments represent the proposed brand positioning, rather than findings from formal market research.
+:::
+
+## Visual Identity
+
+- Ivory: simplicity and elegance.
+- Burgundy: richness and warmth.
+- Antique gold: a reference to zari craftsmanship.
+- Georgia serif typography.
+- Editorial fashion imagery.
+
+::: {.notes}
+The visual identity of Casa Zari combines Indian regal aesthetics with the restraint of Italian quiet luxury. Ivory creates a neutral background that allows the clothing and photography to remain the main visual focus. Burgundy introduces warmth and richness, while antique gold provides a subtle reference to traditional zari detailing.
+
+Georgia was selected as the principal website typeface because its serif letterforms create a classic editorial appearance. The design uses generous spacing, consistent typography and a limited colour palette to maintain a recognisable brand identity.
+
+These design choices are repeated across all six pages through a shared CSS stylesheet. The technical presentation also follows the same colour palette, creating visual consistency between the website and its accompanying documentation.
+:::
+
+## Website Architecture
+
+- Home: brand introduction.
+- Shop: interactive product catalogue.
+- Lookbook: editorial photography.
+- Heritage: cultural storytelling.
+- Muse Club: community and reviews.
+- Contact: demonstration enquiry form.
+
+::: {.notes}
+The Casa Zari website consists of six interconnected HTML pages. Each page serves a different communication purpose while maintaining the same navigation system and brand identity.
+
+The homepage introduces the concept and directs visitors towards the collection. The Shop allows visitors to explore products by category, while the Lookbook provides a more visual experience through fashion photography. The Heritage page provides information about Indian textiles and craftsmanship.
+
+The Muse Club introduces community engagement and proposed influencer collaborations. Finally, the Contact page demonstrates how visitors could communicate with the brand.
+
+All pages share a stylesheet and use consistent navigation and footer elements. This structure provides a straightforward visitor journey and makes the website easier to maintain.
+:::
+
+## HTML & CSS Implementation
+
+**HTML5**
+
+- Semantic elements and navigation.
+- Accessible image descriptions.
+- Structured forms and content.
+
+**CSS3**
+
+- Flexbox and Grid.
+- Custom typography and colours.
+- Hover effects and transitions.
+
+::: {.notes}
+HTML5 provides the structural foundation of the website. Semantic elements such as header, nav, main, section, article and footer organise the content according to its purpose. Images contain alternative descriptions, while form fields use associated labels.
+
+CSS controls the website's visual appearance. A shared external stylesheet allows design changes to be applied consistently across the different pages. Flexbox is used for navigation and other horizontal layouts, while CSS Grid arranges product cards and photographs.
+
+Hover effects and transitions help provide visual feedback when visitors interact with links or images. Separating structure from styling also makes the project easier to understand, update and maintain, rather than repeating styling instructions within every individual HTML document.
+:::
+
+## JavaScript Functionality
+
+- Product category filtering.
+- Click-to-enlarge Lookbook photographs.
+- Previous and next testimonial controls.
+- Contact form handling.
+
+::: {.notes}
+JavaScript introduces interactive behaviour into the website. The product filtering system uses event listeners to detect button clicks and compares the selected category with the category assigned to each product. Products that do not match are hidden.
+
+The Lookbook uses JavaScript to retrieve the selected photograph and display it inside an HTML dialog element. This allows visitors to examine the image in greater detail.
+
+The Muse Club carousel stores illustrative reviews in an array and changes the displayed review through previous and next buttons.
+
+The Contact page combines HTML form validation with JavaScript event handling. The script prevents actual submission and displays a demonstration confirmation message. These features operate in the browser without requiring a backend server.
+:::
+
+## Responsive Design & Accessibility
+
+- Flexible navigation using Flexbox.
+- Responsive product grids.
+- CSS media queries.
+- Alternative image descriptions.
+- Accessible form labels and navigation indicators.
+
+::: {.notes}
+Responsive design allows Casa Zari to adapt to different screen sizes. The website uses flexible layouts rather than relying exclusively on fixed dimensions. Flexbox allows navigation links to wrap when there is insufficient horizontal space, while CSS Grid adjusts the number of product columns.
+
+Media queries provide specific styling for smaller screens, including changes to heading sizes, navigation spacing and content padding.
+
+Accessibility was also considered through image alternative text, form labels, semantic HTML and the aria-current attribute, which identifies the active navigation page. The image lightbox uses a native dialog element that supports keyboard dismissal.
+
+The design was checked using Chrome's mobile device preview to identify potential layout problems and improve the browsing experience.
+:::
+
+## GitHub & Deployment
+
+- Public GitHub repository.
+- Regular development commits.
+- Project README and MIT code licence.
+- Website deployed through GitHub Pages.
+
+::: {.notes}
+Git and GitHub were used to manage the development process and maintain a record of changes. The project began with a public GitHub repository, which was cloned locally and opened in Visual Studio Code.
+
+Development milestones were recorded through Git commits, including the homepage, product catalogue, interactive features and responsive design improvements. This made it possible to track how the project evolved from a basic HTML document into a multi-page website.
+
+The repository includes project documentation in a README file and an MIT licence for the original code. GitHub Pages hosts the static website online, allowing visitors to access it through a public HTTPS address without requiring a separate hosting server.
+:::
+
+## Testing & Debugging
+
+- Product image sizing.
+- Photograph cropping.
+- Navigation and interactive functionality.
+- Mobile layout testing.
+- Git branch reconciliation.
+
+::: {.notes}
+Testing formed an important part of the development process. One layout problem occurred when filtering the product catalogue caused the remaining product image to expand across the available space. This was corrected by setting a maximum width for the CSS Grid columns.
+
+Another issue involved cropping the Muse Club photograph. A separate CSS class with automatic image height preserved its original proportions.
+
+The website's interactive features were tested through button clicks, image enlargement and form submissions using sample information. A Git synchronisation issue was also resolved by merging local and remote commits.
+
+W3C validation was attempted on 28 December 2026, but the service was unavailable following a reported security incident. Validation remains pending.
+:::
+
+## Social Media & Future Strategy
+
+- Instagram: campaigns and creator collaborations.
+- Pinterest: fashion inspiration and styling.
+- YouTube: textile craftsmanship stories.
+- Newsletter: collection launches.
+- Future e-commerce integration.
+
+::: {.notes}
+The future communication strategy for Casa Zari would extend beyond the website through social media and direct audience engagement. Instagram could serve as the main platform for fashion campaigns, styling inspiration and proposed collaborations with content creators. Pinterest could support visual discovery through organised collections and moodboards.
+
+YouTube could introduce longer stories about textile traditions, weaving and craftsmanship, helping communicate the cultural identity of the brand. An email newsletter could provide collection announcements and maintain relationships with interested visitors.
+
+In future development, the current demonstration catalogue could evolve into a functioning e-commerce platform with inventory management, shopping cart functionality and secure payments. These are proposed extensions rather than services currently offered by the prototype.
+:::
+
+## Lessons Learned
+
+- Understanding the relationship between HTML, CSS and JavaScript.
+- Developing responsive layouts.
+- Identifying and fixing coding errors.
+- Managing project versions with Git.
+- Maintaining consistent visual communication.
+
+::: {.notes}
+The development of Casa Zari began with limited experience of web programming. The project involved learning how HTML structures content, how CSS controls presentation and how JavaScript introduces interactive behaviour.
+
+Practical challenges included adjusting product image sizes, preventing unwanted photograph cropping and understanding how Git synchronises local and remote repositories.
+
+[Explain which challenge you found most difficult and what you personally understood after resolving it.]
+
+[Describe which feature you are most proud of and why.]
+
+The experience demonstrated the importance of testing changes gradually, maintaining organised project files and understanding how technical decisions affect the communication objectives of a website.
+:::
+
+## Sources & Acknowledgements
+
+- Government of India: Handicrafts and Handlooms Compendium.
+- Incredible India: Lucknow Art and Craft.
+- Government of Gujarat: Kachchh Handicrafts.
+- Image credits and permissions: project README.
+
+[Visit Casa Zari](https://eisha06.github.io/casa-zari/)
+
+[GitHub Repository](https://github.com/eisha06/casa-zari)
+
+::: {.notes}
+Casa Zari was developed as a fictional academic project for the Web Communication examination. The information about Indian textile traditions was supported by research sources identified in the project documentation.
+
+The initial fashion imagery was discovered through Pinterest. Individual image credits and permissions must be finalised before submission.
+
+ChatGPT provided assistance with brainstorming, coding examples, technical explanations, debugging, draft copy and presentation guidance. The implementation and testing were undertaken through Visual Studio Code and GitHub.
+
+The public repository contains the website files, documentation, presentation source and generated HTML presentation once the final version is committed. These materials allow the project to be reviewed alongside its development history.
+:::
+
