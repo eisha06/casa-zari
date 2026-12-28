@@ -86,6 +86,12 @@ and does not claim ownership of these photographs.
 Individual sources and usage permissions are being
 reviewed.
 
+## AI Assistance
+
+ChatGPT was used for brainstorming, coding examples,
+technical explanations, debugging and drafting content
+during the development of this project.
+
 ## Author
 
 Isha Pawar
