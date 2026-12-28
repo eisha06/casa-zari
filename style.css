@@ -290,3 +290,38 @@ nav a[aria-current="page"] {
     color: #722F37;
     border-bottom: 1px solid #B49A62;
     padding-bottom: 5px;
+}
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 10px;
+    }
+
+    header h1 {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    nav {
+        gap: 12px 18px;
+        padding: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .image h2 {
+        font-size: 30px;
+    }
+
+    .heritage-content {
+        padding: 25px 15px;
+    }
+
+    .review-card blockquote {
+        font-size: 20px;
+        margin: 15px 0;
+    }
+
+}
