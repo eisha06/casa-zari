@@ -70,3 +70,71 @@ if (contactForm) {
     });
 
 }
+// Homepage automatic fashion catalogue
+
+const catalogue = document.querySelector("#catalogue-track");
+
+if (catalogue) {
+
+    const catalogueSlides = catalogue.querySelectorAll(".catalogue-slide");
+    const pauseButton = document.querySelector("#catalogue-pause");
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let isPlaying = !reducedMotion.matches;
+
+    pauseButton.textContent = isPlaying ? "Pause" : "Play";
+
+    function moveCatalogue(direction) {
+
+        if (catalogueSlides.length <= 3) return;
+
+        const step = catalogueSlides[1].offsetLeft -
+                     catalogueSlides[0].offsetLeft;
+
+        const current = Math.round(catalogue.scrollLeft / step);
+
+        const last = catalogueSlides.length - 3;
+
+        let next = current + direction;
+
+        if (next > last) next = 0;
+        if (next < 0) next = last;
+
+        catalogue.scrollTo({
+            left: next * step,
+            behavior: reducedMotion.matches ? "auto" : "smooth"
+        });
+    }
+
+    document.querySelector("#catalogue-next")
+        .addEventListener("click", function () {
+            moveCatalogue(1);
+        });
+
+    document.querySelector("#catalogue-prev")
+        .addEventListener("click", function () {
+            moveCatalogue(-1);
+        });
+
+    pauseButton.addEventListener("click", function () {
+        isPlaying = !isPlaying;
+
+        pauseButton.textContent = isPlaying ? "Pause" : "Play";
+    });
+
+    setInterval(function () {
+
+        if (isPlaying &&
+            !document.hidden &&
+            !catalogue.matches(":focus-within") &&
+            !(window.matchMedia("(hover: hover)").matches &&
+              catalogue.matches(":hover"))) {
+
+            moveCatalogue(1);
+        }
+
+    }, 2500);
+}

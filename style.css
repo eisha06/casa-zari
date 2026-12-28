@@ -325,3 +325,100 @@ nav a[aria-current="page"] {
     }
 
 }
+/* Homepage moving catalogue */
+
+.home-catalogue {
+    padding: 60px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.home-catalogue h2 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    color: #722F37;
+}
+
+.catalogue-subtitle {
+    font-style: italic;
+    margin-bottom: 35px;
+    color: #722F37;
+}
+
+.catalogue-track {
+    --catalogue-gap: 20px;
+
+    display: flex;
+    gap: var(--catalogue-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.catalogue-track::-webkit-scrollbar {
+    display: none;
+}
+
+.catalogue-slide {
+    flex: 0 0 calc((100% - 2 * var(--catalogue-gap)) / 3);
+    min-width: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+}
+
+.catalogue-slide img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.catalogue-slide img:hover {
+    transform: scale(1.05);
+}
+
+.catalogue-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.catalogue-controls button {
+    background-color: transparent;
+    border: 1px solid #B49A62;
+    color: #722F37;
+    padding: 10px 20px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.catalogue-controls button:hover {
+    background-color: #722F37;
+    color: #F7F1E7;
+}
+
+/* Phone layout */
+
+@media (max-width: 600px) {
+    .home-catalogue {
+        padding: 35px 10px;
+    }
+
+    .home-catalogue h2 {
+        font-size: 30px;
+    }
+
+    .catalogue-track {
+        --catalogue-gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .catalogue-slide img {
+        transition: none;
+    }
+}
