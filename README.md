@@ -94,7 +94,7 @@ during the development of this project.
 
 ## Author
 
-Isha Pawar
+Isha Suresh Pawar
 
 Web Communication Examination
 University of Milan
