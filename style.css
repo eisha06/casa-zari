@@ -217,3 +217,76 @@ justify-content: center;
     height: auto;
     margin-top: 25px;
 }
+#contact-form {
+    max-width: 550px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+#contact-form label {
+    display: block;
+    margin: 20px 0 8px;
+}
+
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #B49A62;
+    background-color: #F7F1E7;
+    font: inherit;
+    color: #30201D;
+}
+
+#contact-form button {
+    background-color: #722F37;
+    color: #F7F1E7;
+    border: none;
+    padding: 15px 30px;
+    margin-top: 20px;
+    cursor: pointer;
+    font: inherit;
+}
+.site-footer {
+    background-color: #722F37;
+    color: #F7F1E7;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+
+.site-footer h2 {
+    letter-spacing: 5px;
+    font-weight: normal;
+}
+
+.site-footer p {
+    font-style: italic;
+    font-size: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #F7F1E7;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.site-footer small {
+    font-size: 12px;
+}
+nav a[aria-current="page"] {
+    color: #722F37;
+    border-bottom: 1px solid #B49A62;
+    padding-bottom: 5px;

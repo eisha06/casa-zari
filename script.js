@@ -54,3 +54,19 @@ if (reviewText && nextReview && prevReview) {
     });
 
 }
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        document.querySelector("#form-status").textContent =
+            "Thank you! Your message passed validation. This is a demonstration only.";
+
+        contactForm.reset();
+
+    });
+
+}
