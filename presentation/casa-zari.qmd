@@ -63,11 +63,41 @@ Its communication objective is to make Indian textiles approachable while preser
 
 ## Visual Identity
 
-- Ivory: simplicity and elegance.
-- Burgundy: richness and warmth.
-- Antique gold: a reference to zari craftsmanship.
-- Georgia serif typography.
-- Editorial fashion imagery.
+:::: {.palette-grid}
+
+::: {.palette-card}
+![](screenshots/ivory.jpeg)
+
+**Ivory**
+
+#F7F1E7
+:::
+
+::: {.palette-card}
+![](screenshots/burgundy.jpeg)
+
+**Burgundy**
+
+#722F37
+:::
+
+::: {.palette-card}
+![](screenshots/antique-gold.jpeg)
+
+**Antique Gold**
+
+#B49A62
+:::
+
+::: {.palette-card}
+![](screenshots/epresso.jpeg)
+
+**Espresso Brown**
+
+#30201D
+:::
+
+::::
 
 ::: {.notes}
 The visual identity of Casa Zari combines Indian regal aesthetics with the restraint of Italian quiet luxury. Ivory creates a neutral background that allows the clothing and photography to remain the main visual focus. Burgundy introduces warmth and richness, while antique gold provides a subtle reference to traditional zari detailing.
