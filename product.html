@@ -24,9 +24,31 @@
 
     <section class="product-detail" id="product-detail" hidden>
 
-        <div class="product-image">
-            <img id="detail-image" src="images/saree.png" alt="">
+<div class="product-image">
+
+    <div class="product-main-photo">
+        <img id="detail-image" src="images/saree.png" alt="">
+    </div>
+
+    <div id="product-gallery-controls" hidden>
+
+        <div class="gallery-navigation">
+
+            <button id="gallery-prev" type="button"
+                    aria-label="Previous image">←</button>
+
+            <div id="gallery-thumbnails"></div>
+
+            <button id="gallery-next" type="button"
+                    aria-label="Next image">→</button>
+
         </div>
+
+        <p id="gallery-counter" aria-live="polite"></p>
+
+    </div>
+
+</div>
 
         <div class="product-info">
 

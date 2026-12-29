@@ -1,72 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> The Lookbook | Casa Zari </title>
+    <title>The Lookbook | Casa Zari</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<link rel="stylesheet" href="style.css">
+
 <body>
+
     <header>
-    <h1>CASA ZARI</h1>
-    <p>Woven in India. Styled in Italy.</p>
+        <h1>CASA ZARI</h1>
+        <p>Woven in India. Styled in Italy.</p>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="lookbook.html" aria-current="page">Lookbook</a>
-        <a href="heritage.html">Our Heritage</a>
-        <a href="muse.html">Muse Club</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
-<main>
-    <h2>The Lookbook</h2>
-    <p>A visual celebration of Indian craftsmanship.</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="lookbook.html" aria-current="page">Lookbook</a>
+            <a href="heritage.html">Our Heritage</a>
+            <a href="muse.html">Muse Club</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
 
-    <section class="product-grid">
+    <main>
 
-        <button class="lookbook-item" type="button">
-            <img src="images/purple1.jpeg" alt="purple saree">
-        </button>
+        <h2>The Lookbook</h2>
+        <p>A visual celebration of Indian craftsmanship.</p>
 
-        <button class="lookbook-item" type="button">
-            <img src="images/white1.jpeg" alt="beige saree">
-        </button>
+        <section class="product-grid lookbook-grid">
 
-        <button class="lookbook-item" type="button">
-            <img src="images/black1.jpeg" alt="black saree">
+            <!-- Original four photographs -->
 
-        <button class="lookbook-item" type="button">
-            <img src="images/embroidered saree.jpg" alt="multicoloured saree">
-        </button>
-        
-    </section>
-</main>
-<dialog id="photo-dialog" aria-label="Enlarged fashion photograph">
+            <button class="lookbook-item" type="button">
+                <img src="images/purple1.jpeg" alt="Purple saree">
+            </button>
 
-    <form method="dialog">
-        <button type="submit">Close ×</button>
-    </form>
+            <button class="lookbook-item" type="button">
+                <img src="images/white1.jpeg" alt="Beige saree">
+            </button>
 
-    <img id="large-photo" src="images/purple1.jpeg" alt="Purple saree">
+            <button class="lookbook-item" type="button">
+                <img src="images/black1.jpeg" alt="Black saree">
+            </button>
 
-</dialog>
-<footer class="site-footer">
+            <button class="lookbook-item" type="button">
+                <img src="images/embroidered saree.jpg" alt="Multicoloured embroidered saree">
+            </button>
 
-    <h2>CASA ZARI</h2>
+            <!-- New editorial photographs -->
 
-    <p>Woven in India. Styled in Italy.</p>
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook1.png" alt="Casa Zari fashion editorial 1" loading="lazy">
+            </button>
 
-    <div class="footer-links">
-        <a href="heritage.html">Our Heritage</a>
-        <a href="muse.html">Muse Club</a>
-        <a href="contact.html">Contact</a>
-    </div>
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook2.jpg" alt="Casa Zari fashion editorial 2" loading="lazy">
+            </button>
 
-    <small>© 2026 Casa Zari · A fictional Web Communication project.</small>
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook3.jpg" alt="Casa Zari fashion editorial 3" loading="lazy">
+            </button>
 
-</footer>
-<script src="script.js"></script>
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook4.jpg" alt="Casa Zari fashion editorial 4" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook5.jpg" alt="Casa Zari fashion editorial 5" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook6.jpg" alt="Casa Zari fashion editorial 6" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook7.jpg" alt="Casa Zari fashion editorial 7" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook8.jpg" alt="Casa Zari fashion editorial 8" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook9.jpg" alt="Casa Zari fashion editorial 9" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook10.jpg" alt="Casa Zari fashion editorial 10" loading="lazy">
+            </button>
+
+            <button class="lookbook-item" type="button">
+                <img src="images/lookbook11.jpg" alt="Casa Zari fashion editorial 11" loading="lazy">
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Click-to-enlarge image dialog -->
+
+    <dialog id="photo-dialog" aria-label="Enlarged fashion photograph">
+
+        <form method="dialog">
+            <button type="submit">Close ×</button>
+        </form>
+
+        <img id="large-photo" src="images/purple1.jpeg" alt="Purple saree">
+
+    </dialog>
+
+    <footer class="site-footer">
+
+        <h2>CASA ZARI</h2>
+
+        <p>Woven in India. Styled in Italy.</p>
+
+        <div class="footer-links">
+            <a href="heritage.html">Our Heritage</a>
+            <a href="muse.html">Muse Club</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <small>© 2026 Casa Zari · A fictional Web Communication project.</small>
+
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>

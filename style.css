@@ -325,7 +325,6 @@ nav a[aria-current="page"] {
     }
 
 }
-/* Homepage moving catalogue */
 
 .home-catalogue {
     padding: 60px 20px;
@@ -401,7 +400,6 @@ nav a[aria-current="page"] {
     color: #F7F1E7;
 }
 
-/* Phone layout */
 
 @media (max-width: 600px) {
     .home-catalogue {
@@ -429,7 +427,6 @@ nav a[aria-current="page"] {
 .product-card img:hover {
     transform: scale(1.05);
 }
-/* Clickable shop products */
 
 .product-link {
     display: block;
@@ -443,7 +440,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Individual product page */
 
 .product-page {
     max-width: 1400px;
@@ -459,7 +455,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Product photograph */
 
 .product-image {
     overflow: hidden;
@@ -477,7 +472,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Product information */
 
 .product-info {
     text-align: left;
@@ -523,7 +517,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Colour swatch */
 
 .product-colour {
     display: flex;
@@ -541,8 +534,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Enquiry button */
-
 .product-enquiry {
     display: block;
     background-color: #722F37;
@@ -558,8 +549,6 @@ nav a[aria-current="page"] {
     background-color: #30201D;
 }
 
-
-/* Expandable information */
 
 .product-info details {
     border-top: 1px solid #B49A62;
@@ -588,7 +577,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Responsive product layout */
 
 @media (max-width: 700px) {
 
@@ -618,7 +606,6 @@ nav a[aria-current="page"] {
     }
 
 }
-/* Casa Zari shop layout */
 
 .product-grid.shop-grid {
     display: flex;
@@ -646,7 +633,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Restore the original luxury brand colours */
 
 .shop-grid .product-card a,
 .shop-grid .product-card a:visited {
@@ -661,7 +647,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Uniform product photographs */
 
 .shop-grid .product-card img {
     width: 100%;
@@ -678,8 +663,6 @@ nav a[aria-current="page"] {
 }
 
 
-/* Mobile shop layout */
-
 @media (max-width: 600px) {
 
     .product-grid.shop-grid {
@@ -691,4 +674,197 @@ nav a[aria-current="page"] {
         flex-basis: calc((100% - 16px) / 2);
     }
 
+}
+
+.product-grid.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.shop-grid > .product-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+.shop-grid > .product-card[hidden] {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .product-grid.shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 10px;
+    }
+}
+
+.product-main-photo {
+    overflow: hidden;
+}
+
+.gallery-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#gallery-thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gallery-thumbnail {
+    width: 80px;
+    min-width: 0;
+    padding: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+}
+
+.gallery-thumbnail img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-thumbnail[aria-pressed="true"] {
+    border: 2px solid #B49A62;
+}
+
+.gallery-thumbnail img:hover {
+    transform: none;
+}
+
+#gallery-prev,
+#gallery-next {
+    border: 1px solid #B49A62;
+    background-color: transparent;
+    color: #722F37;
+    padding: 10px 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#gallery-prev:hover,
+#gallery-next:hover {
+    background-color: #722F37;
+    color: #F7F1E7;
+}
+
+#gallery-counter {
+    text-align: center;
+    font-size: 14px;
+    color: #722F37;
+}
+
+@media (max-width: 600px) {
+    .gallery-thumbnail {
+        width: 60px;
+    }
+
+    .gallery-navigation {
+        gap: 8px;
+    }
+}
+.lookbook-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1650px;
+    margin: 40px auto;
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+
+.lookbook-grid .lookbook-item {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lookbook-grid .lookbook-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.lookbook-grid .lookbook-item:hover img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 1000px) {
+    .lookbook-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .lookbook-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 0 12px;
+    }
+}
+body > header {
+    border-top: 5px solid #722F37;
+    border-bottom: 5px solid #722F37;
+    padding-top: 25px;
+}
+
+body > header::before {
+    content: "✿";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 15px;
+    border: 1px solid #B49A62;
+    border-radius: 50%;
+    color: #B49A62;
+    font-size: 30px;
+    line-height: 1;
+    transition: transform 0.6s ease;
+}
+
+
+body > header:hover::before {
+    transform: rotate(45deg);
+}
+
+
+@media (max-width: 600px) {
+    body > header::before {
+        width: 34px;
+        height: 34px;
+        font-size: 23px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > header::before {
+        transition: none;
+    }
+
+    body > header:hover::before {
+        transform: none;
+    }
 }
