@@ -26,18 +26,12 @@
   function (window) {
     "use strict";
 
-    //
-    // Variables
-    //
-
     var defaults = {
       idPrefix: "tabby-toggle_",
       default: "[data-tabby-default]",
     };
 
-    //
-    // Methods
-    //
+   
 
     /**
      * Merge two or more objects together.
@@ -62,7 +56,6 @@
      * @param  {Node}   details Details about the event
      */
     var emitEvent = function (tab, details) {
-      // Create a new event
       var event;
       if (typeof window.CustomEvent === "function") {
         event = new CustomEvent("tabby", {
@@ -75,13 +68,9 @@
         event.initCustomEvent("tabby", true, true, details);
       }
 
-      // Dispatch the event
       tab.dispatchEvent(event);
     };
 
-    // In revealjs, arrow keys belong to slide navigation: tabs stay in the Tab
-    // order and activate on focus. Elsewhere tabs use a roving tabindex with
-    // arrow key navigation.
     var isReveal = function () {
       return window.document.body.classList.contains("reveal-viewport");
     };
@@ -96,9 +85,6 @@
           'a[href], button, input, textarea, select, summary,[tabindex]:not([tabindex="-1"])'
         ),
       ].filter(
-        // Shown elements only, as the browser skips the others: hidden content,
-        // like unselected panels (also of a nested tabset), is not rendered,
-        // and revealjs fragments not yet shown have `visibility: hidden`
         (el) =>
           el.getAttribute("tabindex") !== "-1" &&
           !el.matches(":disabled") &&
@@ -108,28 +94,20 @@
       );
     };
 
-    // Tabs set up by tabby, as opposed to other tab widgets in a panel
     var tabbyTabs = new WeakSet();
 
-    // The tab of a tab or of a tab panel
     var getTab = function (tabOrPanel) {
       return tabOrPanel.getAttribute("role") === "tab"
         ? tabOrPanel
         : document.getElementById(tabOrPanel.getAttribute("aria-labelledby"));
     };
 
-    // Selects a tab and focuses the last focusable element of its panel, or
-    // the tab itself if there is none. The panel content is hidden until the
-    // tab is selected. When the panel ends with a nested tabset, its end is
-    // the end of that tabset's last panel, as Tab would reach it.
     var focusEndOf = function (tab) {
       toggle(tab);
       var content = document.querySelector(tab.hash);
       var last = getKeyboardFocusableElements(content).pop();
       if (!last) return tab.focus();
 
-      // Outermost tabby tab or tab panel between the last element and this
-      // panel; other tab widgets are ordinary panel content
       var nestedTab;
       for (var node = last; node && node !== content; node = node.parentElement) {
         var role = node.getAttribute("role");
@@ -142,11 +120,7 @@
       last.focus();
     };
 
-    // In revealjs, Tab goes from a tab to its panel content and from the end
-    // of that content to the next tab; Shift+Tab goes the other way. Tabs come
-    // before all panels in the DOM, so the browser alone would go tab to tab.
     var tabOrderHandler = function (event) {
-      // Leave Tab to controls that handle it themselves, like code editors
       if (event.key !== "Tab" || event.defaultPrevented) return;
       var current = event.currentTarget;
       var onTab = current.getAttribute("role") === "tab";
@@ -182,8 +156,6 @@
       target.focus();
     };
 
-    // Whether Shift+Tab is being pressed. Focus moves while the key is down, so
-    // this tells focus changes made by Shift+Tab apart from clicks.
     var shiftTabDown = false;
     var trackShiftTab = function () {
       if (trackShiftTab.done) return;
@@ -195,8 +167,6 @@
         },
         true
       );
-      // A click, or leaving the window (the keyup then goes elsewhere), ends it
-      // too
       var clear = function () {
         shiftTabDown = false;
       };
@@ -205,10 +175,6 @@
       window.addEventListener("blur", clear);
     };
 
-    // In revealjs, Shift+Tab from after a tabset reaches the content of the
-    // selected panel first, which skips the tabs after it. Start from the end
-    // of the last panel instead, so Shift+Tab is the reverse of Tab. Only for
-    // Shift+Tab: a click in a panel must keep that panel.
     var backwardEntryHandler = function (event) {
       var from = event.relatedTarget;
       var tab = getTab(event.currentTarget);
@@ -244,19 +210,16 @@
      * @param  {Object} settings User settings and options
      */
     var destroyTab = function (tab, content, settings) {
-      // Remove the generated ID
       if (tab.id.slice(0, settings.idPrefix.length) === settings.idPrefix) {
         tab.id = "";
       }
 
-      // remove event listener
       tab.removeEventListener("focus", focusHandler, true);
       tab.removeEventListener("keydown", tabOrderHandler);
       content.removeEventListener("keydown", tabOrderHandler);
       tab.removeEventListener("focusin", backwardEntryHandler);
       content.removeEventListener("focusin", backwardEntryHandler);
 
-      // Remove roles
       tab.removeAttribute("role");
       tab.removeAttribute("aria-controls");
       tab.removeAttribute("aria-selected");
@@ -274,12 +237,10 @@
      * @param  {Object} settings User settings and options
      */
     var setupTab = function (tab, content, settings) {
-      // Give tab an ID if it doesn't already have one
       if (!tab.id) {
         tab.id = settings.idPrefix + content.id;
       }
 
-      // Add roles
       tab.setAttribute("role", "tab");
       tabbyTabs.add(tab);
       tab.setAttribute("aria-controls", content.id);
@@ -287,7 +248,6 @@
       content.setAttribute("role", "tabpanel");
       content.setAttribute("aria-labelledby", tab.id);
 
-      // Add selected state
       if (tab.matches(settings.default)) {
         tab.setAttribute("aria-selected", "true");
       } else {
@@ -296,7 +256,6 @@
         content.setAttribute("hidden", "hidden");
       }
 
-      // add focus and Tab order event listeners
       if (isReveal()) {
         tab.addEventListener("focus", focusHandler);
         tab.addEventListener("keydown", tabOrderHandler);
@@ -312,22 +271,18 @@
      * @param  {Node} newTab The new tab that's replacing it
      */
     var hide = function (newTab) {
-      // Variables
       var tabGroup = newTab.closest('[role="tablist"]');
       if (!tabGroup) return {};
       var tab = tabGroup.querySelector('[role="tab"][aria-selected="true"]');
       if (!tab) return {};
       var content = document.querySelector(tab.hash);
 
-      // Hide the tab
       tab.setAttribute("aria-selected", "false");
       if (!isReveal()) tab.setAttribute("tabindex", "-1");
 
-      // Hide the content
       if (!content) return { previousTab: tab };
       content.setAttribute("hidden", "hidden");
 
-      // Return the hidden tab and content
       return {
         previousTab: tab,
         previousContent: content,
@@ -351,24 +306,18 @@
      * @param  {Node} tab The tab to show
      */
     var toggle = function (tab) {
-      // Make sure there's a tab to toggle and it's not already active
       if (!tab || tab.getAttribute("aria-selected") == "true") return;
 
-      // Variables
       var content = document.querySelector(tab.hash);
       if (!content) return;
 
-      // Hide active tab and content
       var details = hide(tab);
 
-      // Show new tab and content
       show(tab, content);
 
-      // Add event details
       details.tab = tab;
       details.content = content;
 
-      // Emit a custom event
       emitEvent(tab, details);
     };
 
@@ -2587,8 +2536,6 @@ window.QuartoSupport = function () {
 
   <script>
 
-      // Full list of configuration options available at:
-      // https://revealjs.com/config/
       Reveal.initialize({
 'controlsAuto': true,
 'previewLinksAuto': false,
@@ -2600,154 +2547,94 @@ window.QuartoSupport = function () {
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
-        // Display controls in the bottom right corner
         controls: false,
 
-        // Help the user learn the controls by providing hints, for example by
-        // bouncing the down arrow when they first encounter a vertical slide
         controlsTutorial: false,
 
-        // Determines where controls appear, "edges" or "bottom-right"
         controlsLayout: 'edges',
 
-        // Visibility rule for backwards navigation arrows; "faded", "hidden"
-        // or "visible"
         controlsBackArrows: 'faded',
 
-        // Display a presentation progress bar
         progress: true,
 
-        // Display the page number of the current slide
         slideNumber: 'c/t',
 
-        // 'all', 'print', or 'speaker'
         showSlideNumber: 'all',
 
-        // Add the current slide number to the URL hash so that reloading the
-        // page/copying the URL will return you to the same slide
         hash: true,
 
-        // Start with 1 for the hash rather than 0
         hashOneBasedIndex: false,
 
-        // Flags if we should monitor the hash and change slides accordingly
         respondToHashChanges: true,
 
-        // Push each slide change to the browser history
         history: true,
 
-        // Enable keyboard shortcuts for navigation
         keyboard: true,
 
-        // Enable the slide overview mode
         overview: true,
 
-        // Disables the default reveal.js slide layout (scaling and centering)
-        // so that you can use custom CSS layout
         disableLayout: false,
 
-        // Vertical centering of slides
         center: false,
 
-        // Enables touch navigation on devices with touch input
         touch: true,
 
-        // Loop the presentation
         loop: false,
 
-        // Change the presentation direction to be RTL
         rtl: false,
 
-        // see https://revealjs.com/vertical-slides/#navigation-mode
         navigationMode: 'linear',
 
-        // Randomizes the order of slides each time the presentation loads
         shuffle: false,
 
-        // Turns fragments on and off globally
         fragments: true,
 
-        // Flags whether to include the current fragment in the URL,
-        // so that reloading brings you to the same fragment position
         fragmentInURL: false,
 
-        // Flags if the presentation is running in an embedded mode,
-        // i.e. contained within a limited portion of the screen
         embedded: false,
 
-        // Flags if we should show a help overlay when the questionmark
-        // key is pressed
         help: true,
 
-        // Flags if it should be possible to pause the presentation (blackout)
         pause: true,
 
-        // Flags if speaker notes should be visible to all viewers
         showNotes: false,
 
-        // Global override for autoplaying embedded media (null/true/false)
         autoPlayMedia: null,
 
-        // Global override for preloading lazy-loaded iframes (null/true/false)
         preloadIframes: null,
 
-        // Number of milliseconds between automatically proceeding to the
-        // next slide, disabled when set to 0, this value can be overwritten
-        // by using a data-autoslide attribute on your slides
         autoSlide: 0,
 
-        // Stop auto-sliding after user input
         autoSlideStoppable: true,
 
-        // Use this method for navigation when auto-sliding
         autoSlideMethod: null,
 
-        // Specify the average time in seconds that you think you will spend
-        // presenting each slide. This is used to show a pacing timer in the
-        // speaker view
         defaultTiming: null,
 
-        // Enable slide navigation via mouse wheel
         mouseWheel: false,
 
-        // The display mode that will be used to show slides
         display: 'block',
 
-        // Hide cursor if inactive
         hideInactiveCursor: true,
 
-        // Time before the cursor is hidden (in ms)
         hideCursorTime: 5000,
 
-        // Opens links in an iframe preview overlay
         previewLinks: false,
 
-        // Transition style (none/fade/slide/convex/concave/zoom)
         transition: 'fade',
 
-        // Transition speed (default/fast/slow)
         transitionSpeed: 'default',
 
-        // Transition style for full page slide backgrounds
-        // (none/fade/slide/convex/concave/zoom)
         backgroundTransition: 'none',
 
-        // Number of slides away from the current that are visible
         viewDistance: 3,
 
-        // Number of slides away from the current that are visible on mobile
-        // devices. It is advisable to set this to a lower number than
-        // viewDistance in order to save resources.
         mobileViewDistance: 2,
 
-        // The "normal" size of the presentation, aspect ratio will be preserved
-        // when the presentation is scaled to fit different resolutions. Can be
-        // specified using percentage units.
         width: 1050,
 
         height: 700,
 
-        // Factor of the display size that should remain empty around the content
         margin: 0.1,
 
         math: {
@@ -2767,7 +2654,6 @@ window.QuartoSupport = function () {
           },
         },
 
-        // reveal.js plugins
         plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
 
           RevealMath,
@@ -2792,11 +2678,8 @@ window.QuartoSupport = function () {
           return false;
         }
         const onCopySuccess = function(e) {
-          // button target
           const button = e.trigger;
-          // don't keep focus
           button.blur();
-          // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
           button.setAttribute("title", "Copied!");
@@ -2821,7 +2704,6 @@ window.QuartoSupport = function () {
             button.setAttribute("title", currentTitle);
             button.classList.remove('code-copy-button-checked');
           }, 1000);
-          // clear code selection
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
@@ -2851,14 +2733,11 @@ window.QuartoSupport = function () {
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
-          // Inspect non-navigation links and adorn them if external
           window.quartoDecorateExternalLinks = function (root) {
          var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
-              // undo the damage that might have been done by quarto-nav.js in the case of
-              // links that we want to consider external
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
@@ -2868,14 +2747,11 @@ window.QuartoSupport = function () {
           }
           };
           window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
         const hideOnEscAndFocusOut = {
           name: 'hideOnEscAndFocusOut',
           defaultValue: true,
           fn(instance) {
             const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
               instance.clearDelayTimeouts();
               instance.hide();
             };
@@ -2883,16 +2759,13 @@ window.QuartoSupport = function () {
               if (event.key !== 'Escape') {
                 return;
               }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
+
               const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
                 window.Reveal.getConfig().menu?.keyboard !== false;
               if (!menuHandlesEsc) {
                 event.stopPropagation();
               }
               if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
                 instance.disable();
                 instance.reference.focus();
                 instance.enable();
@@ -2906,9 +2779,6 @@ window.QuartoSupport = function () {
                 dismiss();
               }
             };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
             instance.reference.addEventListener('focusout', onFocusOut);
             return {
               onShow() {
@@ -2957,7 +2827,6 @@ window.QuartoSupport = function () {
         for (var i=0; i<noterefs.length; i++) {
           const ref = noterefs[i];
           tippyHover(ref, function() {
-            // use id or data attribute instead here
             let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
             try { href = new URL(href).hash; } catch {}
             const id = href.replace(/^#\/?/, "");

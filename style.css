@@ -868,3 +868,11 @@ body > header:hover::before {
         transform: none;
     }
 }
+header nav a {
+    font-size: 19px;
+}
+@media (max-width: 600px) {
+    header nav a {
+        font-size: 15px;
+    }
+}
